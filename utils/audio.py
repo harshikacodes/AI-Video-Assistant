@@ -58,7 +58,6 @@ def extract_audio_from_file(path: str) -> str:
     # Execute FFmpeg and wait for it to finish.
     # check=True raises an error if FFmpeg fails.
     subprocess.run(command, check=True)
-
     return str(output_path)
 
 url = "https://youtu.be/0CmtDk-joT4?si=nB3MknkzstK4z_0l"
