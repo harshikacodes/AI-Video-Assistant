@@ -1,5 +1,4 @@
 import yt_dlp
-import ffmpeg
 from pathlib import Path
 import subprocess
 
@@ -59,6 +58,16 @@ def extract_audio_from_file(path: str) -> str:
     # check=True raises an error if FFmpeg fails.
     subprocess.run(command, check=True)
     return str(output_path)
+
+def get_audio(source: str) -> str:
+    """Take a URL or a local file path, return the path to a WAV file."""
+
+    if source.startswith("http"):
+        return download_youtube_audio(source)
+    return extract_audio_from_file(source)
+
+if __name__ == "__main__":
+    source = input("Enter a youtube URL or file path: ").strip().strip('"')
 
 url = "https://youtu.be/0CmtDk-joT4?si=nB3MknkzstK4z_0l"
 file_path = download_youtube_audio(url)
