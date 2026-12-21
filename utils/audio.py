@@ -64,17 +64,13 @@ def get_audio(source: str) -> str:
 
     if source.startswith("http"):
         return download_youtube_audio(source)
+
+    path = Path(source)
+
+    if not path.is_file():
+        raise FileNotFoundError(f"File not found : {path}")
+
+    if path.suffix.lower() == ".wav":
+        return str(path)
+    
     return extract_audio_from_file(source)
-
-if __name__ == "__main__":
-    source = input("Enter a youtube URL or file path: ").strip().strip('"')
-
-url = "https://youtu.be/0CmtDk-joT4?si=nB3MknkzstK4z_0l"
-file_path = download_youtube_audio(url)
-
-print("FInal Path:", file_path)
-
-video_path = r"downloads\video.mp4"
-wav_path = extract_audio_from_file(video_path)
-
-print("Audio save to:", wav_path)
