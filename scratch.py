@@ -1,8 +1,5 @@
-from core.transcriber import model
+from core.transcriber import transcribe_audio
 
-result = model.transcribe("downloads/Procrastination.wav", fp16=False)
-
-print(result.keys())
-print(result["language"])
-print(type(result["segments"]), len(result["segments"]))
-print(result["segments"][0])
+out = transcribe_audio("downloads/Procrastination.wav")
+print(out["language"])
+print(out["text"][:200])
