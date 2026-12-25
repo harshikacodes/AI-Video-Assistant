@@ -37,12 +37,7 @@ prompt = ChatPromptTemplate.from_messages([
 
 chain = prompt | structured_llm
 
-def analyze_transcript(transcript):
+def analyze_meeting(transcript: str) -> MeetingAnalysis:
+    if not transcript or not transcript.strip():
+        raise ValueError("Transcript is empty")
     return chain.invoke({"transcript": transcript})
-
-if __name__ == "__main__":
-    sample = """Riya: We need to fix the login bug before launch.
-Aman: I'll take it, I can finish by Friday.
-Riya: Okay. Should we move the launch to February? Let's decide that next week."""
-    result = analyze_transcript(sample)
-    print(result.model_dump_json(indent=2))
