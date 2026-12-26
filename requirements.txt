@@ -10,10 +10,12 @@ deep-translator>=1.11.4           # Lightweight translation wrapper (Google back
 
 langchain>=0.2.0
 langchain-core>=0.2.0
+langchain-text-splitters>=0.2.0
 langchain-community>=0.2.0
-langchain-groq>=0.1.0        # LangChain wrapper for Mistral API
+langchain-groq>=0.1.0        # LangChain wrapper for Groq API
 
 chromadb>=0.5.0                   # Local vector store
+langchain-chroma>=0.1.0           # LangChain Chroma integration
 sentence-transformers>=3.0.0      # HuggingFace embedding models
 langchain-huggingface>=0.0.3      # LangChain ↔ HuggingFace embeddings bridge
 huggingface-hub>=0.23.0           # Model downloading from HuggingFace Hub
